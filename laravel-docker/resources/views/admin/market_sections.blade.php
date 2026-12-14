@@ -6,7 +6,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ rtrim($baseUrl, '/') . '/market_sections.css' }}">
-<link rel="stylesheet" href="{{ rtrim($baseUrl, '/') . '/market_sections_redesign.css' }}">
+<link rel="stylesheet" href="{{ rtrim($baseUrl, '/') . '/market_sections_redesign.css?v=' . ((int) @filemtime(public_path('market_sections_redesign.css'))) }}">
 @endpush
 
 @section('content')

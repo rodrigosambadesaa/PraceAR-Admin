@@ -7,8 +7,8 @@
     padding: 1rem;
 }
 
-.maps-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+body.admin-market-sections .maps-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
     max-width: none;
 }
@@ -26,15 +26,17 @@ body.admin-page.dark-mode .maps-grid figure {
 }
 
 .maps-grid figure img {
-    min-height: 240px;
+    min-height: 180px;
     border-radius: 24px 24px 0 0;
 }
 
 .maps-grid figure figcaption {
-    padding: 1rem 1.1rem 1.2rem;
+    padding: 0.85rem 0.95rem 1rem;
     background: transparent;
     text-align: left;
+    font-size: 0.95rem;
     font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 .maps-grid figure:hover,
@@ -89,6 +91,10 @@ body.admin-page.dark-mode .zoomed-container figcaption {
 @media (max-width: 700px) {
     .maps-card {
         padding: 0.8rem;
+    }
+
+    body.admin-market-sections .maps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .maps-grid figure img {
