@@ -74,15 +74,6 @@ class AuthController extends Controller
                 ->withErrors(['captcha_answer' => 'La verificación captcha no es correcta.']);
         }
 
-        if (strlen($password) < 1 || strlen($password) > 1024) {
-            RateLimiter::hit($ipKey, $ipDecay);
-            RateLimiter::hit($accountKey, $accountDecay);
-
-            return redirect()->to($this->loginUrl($request))
-                ->withInput($request->except('password', 'captcha_answer'))
-                ->withErrors(['login' => $genericMessage]);
-        }
-
         try {
             $user = DB::table('usuarios')->where('login', $login)->first();
         } catch (Throwable $exception) {
@@ -101,7 +92,12 @@ class AuthController extends Controller
         }
 
         if (!$user) {
-            password_verify($password, '$argon2id$v=19$m=65536,t=3,p=1$bmlRTlRzR3FYclhTbDRtSA$kAi8fzTlYq1W6mH9VPvzQ+mSsQMhe2YDv59mkMHN7gs');
+            // Consume the same password-verification path for unknown accounts.
+            // The response remains generic and does not expose account existence.
+            PracearSupport::matchingPepper(
+                $password,
+                '$argon2id$v=19$m=65536,t=3,p=1$bmlRTlRzR3FYclhTbDRtSA$kAi8fzTlYq1W6mH9VPvzQ+mSsQMhe2YDv59mkMHN7gs',
+            );
             RateLimiter::hit($ipKey, $ipDecay);
             RateLimiter::hit($accountKey, $accountDecay);
 

@@ -36,7 +36,7 @@
                 </div>
                 @endif
 
-                <form method="POST" action="" id="formulario" aria-labelledby="form-title" novalidate>
+                <form method="POST" action="" id="formulario" aria-labelledby="form-title">
                     @csrf
                     <input type="hidden" name="lang" value="{{ $currentLang }}">
 
@@ -49,7 +49,7 @@
                     <div id="form-group">
                         <label for="password" class="required"><strong>Contraseña:</strong></label>
                         <input type="password" id="password" name="password" autocomplete="current-password" required>
-                        <small id="password-help">Ingrese su contraseña. Debe tener entre 16 y 1024 caracteres.</small>
+                        <small id="password-help">Ingrese su contraseña.</small>
                     </div>
 
                     <div id="form-group">
